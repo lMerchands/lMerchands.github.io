@@ -1,0 +1,100 @@
+/*
+ * Design tokens. Adapted from the Anthropic design analysis (see DESIGN.md).
+ * Route palettes switch with a class on <body>; theme switches with html[data-theme].
+ * Home = "ink blue", Services = "sage and blue".
+ */
+:root {
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --gutter: clamp(20px, 5.5vw, 80px);
+  --section: clamp(64px, 9vw, 96px);
+  --column: 1280px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Home: ink blue ---------- */
+body.route-home {
+  --canvas: #f7f9fc;
+  --surface: #e6ecf5;
+  --hairline: #d6dfeb;
+  --ink: #0f1a2b;
+  --ink-muted: #55627a;
+  --accent: #2456c9;
+  --accent-2: #2456c9;
+  --accent-soft: #d5e1fa;
+  --on-accent: #f7f9fc;
+  --band-bg: #0f1a2b;
+  --band-fg: #e9eef7;
+  --band-muted: #a9b5cc;
+  --band-hairline: #2b3a55;
+}
+html[data-theme="dark"] body.route-home {
+  --canvas: #0c1220;
+  --surface: #19223a;
+  --hairline: #26324a;
+  --ink: #e9eef7;
+  --ink-muted: #9aa8c2;
+  --accent: #7ea6ff;
+  --accent-2: #7ea6ff;
+  --accent-soft: #1d2f5c;
+  --on-accent: #0c1220;
+  --band-bg: #19223a;
+  --band-fg: #e9eef7;
+  --band-muted: #9aa8c2;
+  --band-hairline: #2f3d5c;
+}
+
+/* ---------- Services: sage and blue ---------- */
+body.route-services {
+  --canvas: #f6f8f4;
+  --surface: #e4eae0;
+  --hairline: #d5ddd0;
+  --ink: #131a14;
+  --ink-muted: #596458;
+  --accent: #2f6f4f;
+  --accent-2: #2b5f8a;
+  --accent-soft: #d9e6d9;
+  --on-accent: #f6f8f4;
+  --band-bg: #131a14;
+  --band-fg: #e8eee9;
+  --band-muted: #a9b8ab;
+  --band-hairline: #2f3b31;
+}
+html[data-theme="dark"] body.route-services {
+  --canvas: #0f1511;
+  --surface: #1b261e;
+  --hairline: #28332b;
+  --ink: #e8eee9;
+  --ink-muted: #9cae9f;
+  --accent: #6fcf97;
+  --accent-2: #7fb2dd;
+  --accent-soft: #1f3326;
+  --on-accent: #0f1511;
+  --band-bg: #1b261e;
+  --band-fg: #e8eee9;
+  --band-muted: #9cae9f;
+  --band-hairline: #2f3d33;
+}
+
+/* Paint the root before <body> exists so there is no flash. */
+html { background: #f7f9fc; }
+html[data-route="services"] { background: #f6f8f4; }
+html[data-theme="dark"] { background: #0c1220; }
+html[data-theme="dark"][data-route="services"] { background: #0f1511; }
