@@ -1,0 +1,7 @@
+.DS_Store
+.gemini/
+.agent/
+.pi/
+node_modules/
+.impeccable/live/
+.impeccable/config.local.json
