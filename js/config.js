@@ -20,8 +20,16 @@ window.SITE_CONFIG = {
       timezoneLabel: 'Bogotá (UTC−5)',
       // Leave action null until the Google Form exists: the form then opens the visitor's mail app instead.
       googleForm: {
-        action: null, // https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
-        fields: { name: null, email: null, company: null, topic: null, day: null, time: null, message: null } // 'entry.1234567890'
+        action: 'https://docs.google.com/forms/d/e/1FAIpQLSe38waXC14xEN4rEBh6pCuz4XBz3KcaF_VS9N_3JtD0BIa4oQ/formResponse',
+        fields: {
+          name: 'entry.257394585',
+          email: 'entry.1451302018',
+          company: 'entry.395676949',
+          topic: 'entry.343055772',
+          day: 'entry.1622207407',
+          time: 'entry.1009259065',
+          message: 'entry.1408885926'
+        }
       }
     }
   },
