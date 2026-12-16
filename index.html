@@ -80,7 +80,7 @@
         <p class="statement"><strong class="lead-sans" data-i18n="hero.title">ML Engineer</strong> <span data-i18n="hero.value">I build models from data and deploy them.</span></p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects" data-i18n="hero.projects">View projects</a>
-          <a class="btn btn-secondary" href="mailto:jmerchan.ds@gmail.com" data-i18n="hero.contact">Contact</a>
+          <a class="btn btn-secondary" href="#contact" data-i18n="hero.contact">Contact</a>
           <span data-cv-slot></span>
         </div>
       </div>
@@ -210,11 +210,88 @@
 
     <section class="section" id="contact" aria-labelledby="contact-h">
       <div class="container reveal">
-        <h2 class="h2" id="contact-h" data-i18n="contact.h">Contact</h2>
-        <p class="section-intro" data-i18n="contact.line">The quickest way to reach me is by email or LinkedIn.</p>
-        <div class="contact-links">
-          <a class="btn btn-primary" href="mailto:jmerchan.ds@gmail.com"><span data-i18n="contact.email">Email</span>&nbsp;·&nbsp;jmerchan.ds@gmail.com</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/juan-merchan-ds" rel="noopener" data-i18n="contact.linkedin">LinkedIn</a>
+        <div class="c-grid">
+          <div class="c-left">
+            <h2 class="h2" id="contact-h" data-i18n="contact.h">Contact</h2>
+            <p class="section-intro" data-i18n="contact.line">ML Engineer roles, remote or Bogotá-based. Happy to talk about models, pipelines and deployment.</p>
+            <div class="c-actions">
+              <noscript><p class="c-noscript"><a href="mailto:jmerchan.ds@gmail.com">jmerchan.ds@gmail.com</a></p></noscript>
+              <div class="c-copy-wrap" data-copy-wrap hidden>
+                <button type="button" class="btn btn-primary c-pill" data-copy aria-label="Copy email address: jmerchan.ds@gmail.com">
+                  <span class="c-addr" data-copy-text>jmerchan.ds@gmail.com</span>
+                  <svg class="c-ico c-ico-clip" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="4" rx="1.2"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>
+                  <svg class="c-ico c-ico-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </button>
+                <span class="c-tip" data-tip aria-hidden="true"></span>
+                <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+              </div>
+              <p class="c-mail"><a href="mailto:jmerchan.ds@gmail.com" data-i18n="ct.mail">or open in your mail app</a></p>
+              <ul class="c-social">
+                <li><a class="btn btn-secondary c-pill" href="https://www.linkedin.com/in/juan-merchan-ds" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><svg class="c-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span class="sr-only" data-i18n="ct.newtab">(opens in a new tab)</span></a></li>
+                <li><a class="btn btn-secondary c-pill" href="https://github.com/lMerchands" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="c-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span class="sr-only" data-i18n="ct.newtab">(opens in a new tab)</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="c-card" data-schedule hidden>
+            <div class="c-done" data-done tabindex="-1" role="status" hidden>
+              <p class="c-done-text" data-i18n="ct.ok">Request sent. I'll reply by email to confirm the time.</p>
+              <button type="button" class="c-linkbtn" data-again data-i18n="ct.again">Send another</button>
+            </div>
+            <form class="c-form" data-form novalidate aria-labelledby="sched-h">
+              <h3 class="c-card-h" id="sched-h" data-i18n="ct.s.h">Schedule a 20-minute call</h3>
+              <p class="c-card-intro" data-i18n="ct.s.intro">Pick a day and a time. I will reply by email to confirm.</p>
+
+              <div class="c-field">
+                <label for="c-name" data-i18n="ct.f.name">Name</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" maxlength="120">
+                <p class="c-err" id="e-name" data-err="name" hidden></p>
+              </div>
+              <div class="c-field">
+                <label for="c-email" data-i18n="ct.f.email">Email</label>
+                <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" maxlength="160">
+                <p class="c-err" id="e-email" data-err="email" hidden></p>
+              </div>
+              <div class="c-field">
+                <label for="c-company" data-i18n="ct.f.company">Company or role (optional)</label>
+                <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="120">
+              </div>
+
+              <fieldset class="c-field c-chipset">
+                <legend data-i18n="ct.f.topic">What would you like to talk about?</legend>
+                <div class="c-chips">
+                  <label class="c-chip"><input type="radio" name="topic" value="Hiring for a role"><span data-i18n="ct.t1">Hiring for a role</span></label>
+                  <label class="c-chip"><input type="radio" name="topic" value="A project"><span data-i18n="ct.t2">A project</span></label>
+                  <label class="c-chip"><input type="radio" name="topic" value="Just saying hi"><span data-i18n="ct.t3">Just saying hi</span></label>
+                </div>
+              </fieldset>
+
+              <div class="c-field">
+                <label for="c-day" data-i18n="ct.f.day">Preferred day</label>
+                <input id="c-day" name="day" type="date" required aria-describedby="e-day">
+                <p class="c-err" id="e-day" data-err="day" hidden></p>
+              </div>
+
+              <fieldset class="c-field c-chipset" aria-describedby="e-time c-tz">
+                <legend data-i18n="ct.f.time">Preferred time</legend>
+                <div class="c-chips" data-slots></div>
+                <p class="c-hint" id="c-tz"><span data-i18n="ct.tz">Times are Bogotá time (UTC−5)</span><span class="c-yours" data-yours aria-live="polite"></span></p>
+                <p class="c-err" id="e-time" data-err="time" hidden></p>
+              </fieldset>
+
+              <div class="c-field">
+                <label for="c-msg" data-i18n="ct.f.msg">Short message (optional)</label>
+                <textarea id="c-msg" name="message" rows="3" maxlength="400" aria-describedby="c-count"></textarea>
+                <p class="c-hint c-count" id="c-count" data-count>0/400</p>
+              </div>
+
+              <div class="c-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+              <button type="submit" class="btn btn-primary c-submit" data-submit data-i18n="ct.submit">Request call</button>
+              <p class="c-note" data-note>Opens your email app with the details filled in.</p>
+              <p class="c-status" data-status role="status" hidden></p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -235,5 +312,6 @@
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>

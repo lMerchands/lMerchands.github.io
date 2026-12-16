@@ -8,6 +8,24 @@ window.SITE_CONFIG = {
 
   email: 'jmerchan.ds@gmail.com',
 
+  // Route / contact section (js/contact.js). See README: "Connect the schedule form to Google Forms".
+  contact: {
+    email: 'jmerchan.ds@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/juan-merchan-ds',
+    github: 'https://github.com/lMerchands',
+    schedule: {
+      durationMin: 20,
+      // Bogota time (UTC-5), 24h "HH:MM". One chip per slot, weekdays only.
+      slots: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'],
+      timezoneLabel: 'Bogotá (UTC−5)',
+      // Leave action null until the Google Form exists: the form then opens the visitor's mail app instead.
+      googleForm: {
+        action: null, // https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
+        fields: { name: null, email: null, company: null, topic: null, day: null, time: null, message: null } // 'entry.1234567890'
+      }
+    }
+  },
+
   // CV download buttons. Keep enabled:false until the PDFs exist in assets/cv/.
   cv: {
     enabled: false,

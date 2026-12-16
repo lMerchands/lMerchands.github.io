@@ -44,6 +44,7 @@ body.route-home {
   --band-fg: #e9eef7;
   --band-muted: #a9b5cc;
   --band-hairline: #2b3a55;
+  --danger: #b3261e;
 }
 html[data-theme="dark"] body.route-home {
   --canvas: #0c1220;
@@ -59,6 +60,7 @@ html[data-theme="dark"] body.route-home {
   --band-fg: #e9eef7;
   --band-muted: #9aa8c2;
   --band-hairline: #2f3d5c;
+  --danger: #ff9a92;
 }
 
 /* ---------- Services: sage and blue ---------- */
