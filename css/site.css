@@ -442,8 +442,9 @@ html[data-theme="dark"] .icon-btn .i-moon { display: block; }
   .c-tip, .c-tip.is-on { transition: none; transform: translate(-50%, 0); }
 }
 
-.c-mail { font-size: 0.9375rem; color: var(--ink-muted); }
-.c-mail a { display: inline-flex; align-items: center; min-height: 44px; }
+.c-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.c-mail { font-size: 0.9375rem; color: var(--ink-muted); margin-top: calc(var(--space-2) * -1); }
+.c-mail a { display: inline-flex; align-items: center; min-height: 32px; }
 .c-social { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 .c-card {
