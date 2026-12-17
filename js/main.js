@@ -345,8 +345,9 @@
   function renderPrivacyEmail() {
     var addr = (cfg.privacy && cfg.privacy.email) || cfg.email;
     if (!addr) return;
+    var subject = window.I18N ? window.I18N.t('priv.exercise.subject') : 'Habeas Data request [Your name]';
     document.querySelectorAll('[data-priv-email]').forEach(function (a) {
-      a.href = 'mailto:' + addr;
+      a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject);
       a.textContent = addr;
     });
   }
@@ -354,6 +355,7 @@
   function onLang() {
     renderCv();
     renderCta();
+    renderPrivacyEmail();
   }
 
   document.addEventListener('langchange', onLang);

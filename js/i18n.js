@@ -266,7 +266,8 @@
       'priv.rights.l5': 'Access your data free of charge.',
       'priv.rights.l6': 'File a complaint with the Superintendencia de Industria y Comercio (SIC), after first trying to resolve it with me.',
       'priv.exercise.h': 'How to use your rights',
-      'priv.exercise.p': 'Write to the email address below and say what you want to do. I will reply within the terms set by law.',
+      'priv.exercise.p': 'Write to the email address below with the subject “Habeas Data request [Your name]” and say what you want to do. I will reply within the terms set by law.',
+      'priv.exercise.subject': 'Habeas Data request [Your name]',
       'priv.ver.h': 'Version of this notice',
       'priv.ver.p': 'This is version {version}, dated {date}. When the text changes, the version and date change with it.'
     },
@@ -524,7 +525,8 @@
       'priv.rights.l5': 'Acceder gratis a tus datos.',
       'priv.rights.l6': 'Presentar una queja ante la Superintendencia de Industria y Comercio (SIC), después de haberlo intentado primero conmigo.',
       'priv.exercise.h': 'Cómo ejercer tus derechos',
-      'priv.exercise.p': 'Escribe al correo de abajo y cuéntame qué quieres hacer. Responderé dentro de los plazos que fija la ley.',
+      'priv.exercise.p': 'Escribe al correo de abajo con el asunto «Solicitud Habeas Data [Tu nombre]» y cuéntame qué quieres hacer. Responderé dentro de los plazos que fija la ley.',
+      'priv.exercise.subject': 'Solicitud Habeas Data [Tu nombre]',
       'priv.ver.h': 'Versión de este aviso',
       'priv.ver.p': 'Esta es la versión {version}, con fecha {date}. Cuando el texto cambie, cambiarán también la versión y la fecha.'
     },
@@ -782,7 +784,8 @@
       'priv.rights.l5': 'Acessar seus dados gratuitamente.',
       'priv.rights.l6': 'Apresentar uma reclamação à Superintendencia de Industria y Comercio (SIC), depois de tentar resolver primeiro comigo.',
       'priv.exercise.h': 'Como exercer seus direitos',
-      'priv.exercise.p': 'Escreva para o e-mail abaixo e diga o que deseja fazer. Responderei dentro dos prazos previstos em lei.',
+      'priv.exercise.p': 'Escreva para o e-mail abaixo com o assunto «Solicitação Habeas Data [Seu nome]» e diga o que deseja fazer. Responderei dentro dos prazos previstos em lei.',
+      'priv.exercise.subject': 'Solicitação Habeas Data [Seu nome]',
       'priv.ver.h': 'Versão deste aviso',
       'priv.ver.p': 'Esta é a versão {version}, de {date}. Quando o texto mudar, a versão e a data mudam junto.'
     }

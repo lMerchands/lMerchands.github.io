@@ -38,7 +38,7 @@ window.SITE_CONFIG = {
   // Privacy notice (privacy/index.html). Bump `version` and `date` whenever the notice text changes.
   // The consent evidence sent with each form is "yes | notice v<version> | <date>".
   privacy: {
-    version: '1',
+    version: '2',
     date: '2026-12-17',
     retentionMonths: 12,
     controller: 'Juan Merchán',
