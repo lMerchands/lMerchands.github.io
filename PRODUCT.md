@@ -40,7 +40,7 @@ Visitors arrive from LinkedIn, GitHub and the CV (the URL goes in all three). Co
 
 ## Brand Commitments
 
-Name: Juan Merchan. Bogota, Colombia. Design family: the Anthropic design language from VoltAgent/awesome-design-md (design-md/anthropic), recoloured blue for `/` and sage-and-blue for `/services`. LinkedIn banner (local/banner/banner_linkedin.html in the EmpleosClaude project) is the base for the hero visual.
+Name: Juan Merchan. Bogota, Colombia. Design family: the Anthropic design language from VoltAgent/awesome-design-md (design-md/anthropic), recoloured blue for `/` and sage-and-blue for `/services`. The owner's LinkedIn banner is the base for the hero visual.
 
 ## Evidence on Hand
 
