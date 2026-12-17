@@ -28,10 +28,21 @@ window.SITE_CONFIG = {
           topic: 'entry.343055772',
           day: 'entry.1622207407',
           time: 'entry.1009259065',
-          message: 'entry.1408885926'
+          message: 'entry.1408885926',
+          consent: 'entry.258304187'
         }
       }
     }
+  },
+
+  // Privacy notice (privacy/index.html). Bump `version` and `date` whenever the notice text changes.
+  // The consent evidence sent with each form is "yes | notice v<version> | <date>".
+  privacy: {
+    version: '1',
+    date: '2026-12-17',
+    retentionMonths: 12,
+    controller: 'Juan Merchán',
+    email: 'jmerchan.ds@gmail.com'
   },
 
   // CV download buttons. Keep enabled:false until the PDFs exist in assets/cv/.
@@ -47,14 +58,15 @@ window.SITE_CONFIG = {
     diagnosticPriceCOP: null, // number, e.g. 150000. null renders upfront-agreed pricing wording
     formUrl: null,            // optional external Google Form URL; null uses the embedded 3-question form in #contact
     googleForm: {
-      action: null,
+      action: 'https://docs.google.com/forms/d/e/1FAIpQLSd-II5aVf6Jgkok9Wl3YDrW_HQZcq0jFAlaKkcd4bQp2LKY4w/formResponse',
       fields: {
-        service: null,
-        details: null,
-        name: null,
-        channel: null,
-        contact: null,
-        timeWindow: null
+        service: 'entry.1393366194',
+        details: 'entry.19520798',
+        name: 'entry.704828158',
+        channel: 'entry.603182928',
+        contact: 'entry.1671090273',
+        timeWindow: 'entry.1444449761',
+        consent: 'entry.250464957'
       }
     }
   }
