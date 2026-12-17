@@ -208,12 +208,13 @@ Flat. Depth comes only from tone steps (canvas, surface, band) and 1px hairlines
 
 ## Components
 
-- **Pill (nav)**: `surface` fill, hairline outline, 36px tall, 13px sans.
+- **Pill (nav)**: `surface` fill, hairline outline, 36px tall (44px on touch/mobile), 13px sans; active section highlighted with `ink` fill and `canvas` text (`aria-current="location"`).
 - **Segmented language control**: three buttons with `aria-pressed`; the active one is filled with `ink` and `canvas` text.
-- **Theme toggle**: 36px round button, sun in light and moon in dark, `aria-pressed` true when dark.
+- **Theme toggle**: 36px round button (44px on touch/mobile), sun in light and moon in dark, `aria-pressed` true when dark.
 - **Button primary**: `accent` fill, `on-accent` label, 44px tall (taller than Anthropic's 36px for touch). **Secondary**: `surface` fill, hairline outline.
-- **Project row**: name (link to repo), serif description, mono stack chips, a status line that states what is not documented yet, repo link and, when it exists, a live link.
-- **Demo frame**: hairline panel with an address pill, an "Open in a new tab" button, a lazy iframe and a fallback note.
+- **Project explorer & row**: domain filter pills + interactive mono stack chips (`aria-pressed`), name (link to repo), serif description, a status line that states what is not documented yet, repo link and, when it exists, live and preview links.
+- **Demo frame**: hairline panel with an address pill, an "Open in a new tab" button, a lazy iframe with a loading/slow-connection overlay, and a fallback note.
+- **Contact forms**: single-column editorial layout with segmented switcher on `/` (`Direct contact` vs compact 2-column `Schedule a 20-minute call` card), and two-column split (`surface` 3-question diagnostic form + copyable summary fallback) on `/services/`.
 - **FAQ**: native `<details>`, hairline rules between items, chevron drawn in CSS.
 - **Footer band**: dark band with `band-fg` links, a quiet cross-route link at the bottom.
 

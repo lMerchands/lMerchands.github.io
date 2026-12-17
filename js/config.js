@@ -44,7 +44,18 @@ window.SITE_CONFIG = {
 
   // Route /services/
   services: {
-    diagnosticPriceCOP: null, // number, e.g. 150000. null renders "COP - to be confirmed" (.todo-price)
-    formUrl: null             // Google Form URL. null falls back to a mailto: link
+    diagnosticPriceCOP: null, // number, e.g. 150000. null renders upfront-agreed pricing wording
+    formUrl: null,            // optional external Google Form URL; null uses the embedded 3-question form in #contact
+    googleForm: {
+      action: null,
+      fields: {
+        service: null,
+        details: null,
+        name: null,
+        channel: null,
+        contact: null,
+        timeWindow: null
+      }
+    }
   }
 };

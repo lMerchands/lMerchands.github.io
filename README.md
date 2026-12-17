@@ -26,8 +26,9 @@ css/site.css          layout, components, motion
 js/theme.js           theme rule (loaded in <head>)
 js/i18n.js            all EN / ES / PT strings as JS objects
 js/config.js          values you edit: title, CV, price, form URL
-js/main.js            reveal on scroll, hero motion hook, CV and CTA rendering
+js/main.js            reveal on scroll, scroll-spy, hero motion hook, project explorer, demo loading state, CV and CTA rendering
 js/contact.js         contact section on `/`: copy-email button and the schedule-a-call form
+js/services-contact.js contact section on `/services/`: copy-email button and the 3-question diagnostic form
 assets/favicon.svg
 DESIGN.md             design system (adapted from the Anthropic analysis)
 PRODUCT.md            product truth
@@ -80,8 +81,8 @@ Notes:
 ## Pending
 
 - Role title: `title` in `js/config.js` is "ML Engineer"; confirm before publishing.
-- Diagnostic price: `services.diagnosticPriceCOP` is `null`, so the page shows "COP — to be confirmed" (class `todo-price`). The FAQ answer and the HTML fallback text carry the same marker.
-- Google Form URL: `services.formUrl` is `null`, so the services button opens a mailto instead.
+- Diagnostic price: `services.diagnosticPriceCOP` is `null`, so `/services/` shows upfront-agreed pricing wording (`price.tbd`) until a fixed COP amount is set.
+- Services form backend: `services.formUrl` and `services.googleForm.action` are `null`, so the embedded 3-question form opens a pre-filled `mailto:` and provides a 1-tap copy summary fallback until connected.
 - CV PDFs: `cv.enabled` is `false`; add the three PDFs under `assets/cv/` and flip it.
 - Open Graph image and canonical URL are intentionally omitted until the final address is known.
 - Repository numbers and results the READMEs do not document (volumes, SAC rewards, labkit results, SECOP II write-up, guardrail engine docs).

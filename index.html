@@ -2,7 +2,7 @@
 <html lang="en" data-route="home">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="home.meta.title">Juan Merchán — ML Engineer</title>
 <meta name="description" data-i18n-content="home.meta.desc" content="Juan Merchán, ML Engineer. Public projects in data engineering, time series, reinforcement learning and regulatory transparency, with a live demo.">
 <meta name="theme-color" content="#f7f9fc">
@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Source+Serif+4:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=20261216">
-<link rel="stylesheet" href="css/site.css?v=20261216">
-<script src="js/theme.js?v=20261216"></script>
+<link rel="stylesheet" href="css/tokens.css?v=20261217c">
+<link rel="stylesheet" href="css/site.css?v=20261217c">
+<script src="js/theme.js?v=20261217c"></script>
 </head>
 <body class="route-home" data-page="home" id="top">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -36,7 +36,7 @@
           <button type="button" data-lang-btn="es" aria-pressed="false" lang="es">ES</button>
           <button type="button" data-lang-btn="pt" aria-pressed="false" lang="pt">PT</button>
         </div>
-        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" data-i18n-attr="aria-label:hdr.theme" aria-label="Dark mode">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" data-i18n-attr="aria-label:hdr.theme;title:hdr.theme.title" aria-label="Dark mode" title="Switch between light and dark theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
         </button>
@@ -73,7 +73,6 @@
             </g>
           </g>
         </svg>
-
       </div>
       <div class="container hero-inner">
         <h1 class="display" id="h1">Juan Merchán</h1>
@@ -83,6 +82,12 @@
           <a class="btn btn-secondary" href="#contact" data-i18n="hero.contact">Contact</a>
           <span data-cv-slot></span>
         </div>
+        <ul class="hero-facts">
+          <li data-i18n="hero.fact.loc">Bogotá, Colombia (UTC−5)</li>
+          <li data-i18n="hero.fact.mode">Remote or hybrid</li>
+          <li data-i18n="hero.fact.langs">EN · ES · PT</li>
+          <li><strong data-i18n="hero.fact.evidence">6 public repositories · 1 live demo</strong></li>
+        </ul>
       </div>
     </section>
 
@@ -92,83 +97,98 @@
           <h2 class="h2" id="projects-h" data-i18n="projects.h">Projects</h2>
           <p class="section-intro" data-i18n="projects.intro">Public repositories. Each status line says what is documented today and what is still pending.</p>
         </div>
+
+        <div class="filter-bar" data-filter-bar hidden>
+          <div class="filter-pills" role="group" data-i18n-attr="aria-label:flt.label" aria-label="Filter projects by domain">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" data-i18n="flt.all">All (6)</button>
+            <button type="button" class="filter-pill" data-filter="data" aria-pressed="false" data-i18n="flt.data">Data Engineering</button>
+            <button type="button" class="filter-pill" data-filter="ml" aria-pressed="false" data-i18n="flt.ml">ML &amp; Forecasting</button>
+            <button type="button" class="filter-pill" data-filter="live" aria-pressed="false" data-i18n="flt.live">Live Deployment</button>
+          </div>
+          <div class="filter-status">
+            <span class="filter-meta" role="status" aria-live="polite" data-filter-meta></span>
+            <button type="button" class="filter-clear" data-filter-clear hidden data-i18n="flt.clear">Show all</button>
+          </div>
+        </div>
+
         <ul>
-        <li class="project reveal">
+        <li class="project reveal" id="proj-seguros" data-domains="data live">
           <div>
-            <h3><a href="https://github.com/lMerchands/AnalisisSeguros" rel="noopener">AnalisisSeguros</a></h3>
+            <h3><a href="https://github.com/lMerchands/AnalisisSeguros" target="_blank" rel="noopener noreferrer">AnalisisSeguros<span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></h3>
             <p class="project-desc" data-i18n="p1.desc">A reproducible pipeline that extracts PQRS (complaints) from datos.gov.co for supervised insurers and computes a complaint-to-policy disproportion index. The question: which insurers concentrate more complaints than their size implies.</p>
           </div>
           <div class="project-side">
-            <ul class="chips" aria-label="Stack"><li>Python 3.12</li><li>SQLite</li><li>Parquet/CSV</li><li>Socrata API</li><li>GitHub Pages</li></ul>
+            <ul class="chips" data-i18n-attr="aria-label:label.stack" aria-label="Stack"><li>Python 3.12</li><li>SQLite</li><li>Parquet/CSV</li><li>Socrata API</li><li>GitHub Pages</li></ul>
             <p class="status"><strong data-i18n="label.status">Status</strong>: <span data-i18n="p1.status">Covers 38 entities (25 general insurers, 22 life insurers), as stated in the README. Live site available.</span></p>
             <p class="project-links">
-              <a href="https://github.com/lMerchands/AnalisisSeguros" rel="noopener" data-i18n="link.repo">Repository</a>
-            <a href="https://lmerchands.github.io/AnalisisSeguros/" rel="noopener" data-i18n="link.live">Live site</a>
+              <a href="https://github.com/lMerchands/AnalisisSeguros" target="_blank" rel="noopener noreferrer"><span data-i18n="link.repo">Repository</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
+              <a href="https://lmerchands.github.io/AnalisisSeguros/" target="_blank" rel="noopener noreferrer"><span data-i18n="link.live">Live site</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
+              <a href="#demo" data-i18n="link.preview">Preview below</a>
             </p>
           </div>
         </li>
-        <li class="project reveal">
+        <li class="project reveal" id="proj-medallion" data-domains="data">
           <div>
-            <h3><a href="https://github.com/lMerchands/Medallion-Pipeline-PySpark" rel="noopener">Medallion-Pipeline-PySpark</a></h3>
+            <h3><a href="https://github.com/lMerchands/Medallion-Pipeline-PySpark" target="_blank" rel="noopener noreferrer">Medallion-Pipeline-PySpark<span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></h3>
             <p class="project-desc" data-i18n="p2.desc">A local PySpark pipeline that simulates streaming ingestion and builds Bronze, Silver and Gold layers with deduplication and a final HTML report, for credit events.</p>
           </div>
           <div class="project-side">
-            <ul class="chips" aria-label="Stack"><li>Python 3.9+</li><li>PySpark</li><li>Pandas</li><li>Matplotlib</li></ul>
+            <ul class="chips" data-i18n-attr="aria-label:label.stack" aria-label="Stack"><li>Python 3.9+</li><li>PySpark</li><li>Pandas</li><li>Matplotlib</li></ul>
             <p class="status"><strong data-i18n="label.status">Status</strong>: <span data-i18n="p2.status">No volume figures documented yet.</span></p>
             <p class="project-links">
-              <a href="https://github.com/lMerchands/Medallion-Pipeline-PySpark" rel="noopener" data-i18n="link.repo">Repository</a>
+              <a href="https://github.com/lMerchands/Medallion-Pipeline-PySpark" target="_blank" rel="noopener noreferrer"><span data-i18n="link.repo">Repository</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
             </p>
           </div>
         </li>
-        <li class="project reveal">
+        <li class="project reveal" id="proj-labkit" data-domains="ml">
           <div>
-            <h3><a href="https://github.com/lMerchands/portfolio-labkit" rel="noopener">portfolio-labkit</a></h3>
+            <h3><a href="https://github.com/lMerchands/portfolio-labkit" target="_blank" rel="noopener noreferrer">portfolio-labkit<span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></h3>
             <p class="project-desc" data-i18n="p3.desc">A Python library that downloads Yahoo Finance prices, plots and analyses time series (ACF/PACF, decomposition), forecasts with SARIMA and optimises portfolios (Markowitz, Merton, HRP, Black-Litterman).</p>
           </div>
           <div class="project-side">
-            <ul class="chips" aria-label="Stack"><li>Python</li><li>numpy</li><li>pandas</li><li>yfinance</li><li>statsmodels</li><li>scipy</li><li>scikit-learn</li><li>pyportfolioopt</li><li>pytest</li></ul>
+            <ul class="chips" data-i18n-attr="aria-label:label.stack" aria-label="Stack"><li>Python</li><li>numpy</li><li>pandas</li><li>yfinance</li><li>statsmodels</li><li>scipy</li><li>scikit-learn</li><li>pyportfolioopt</li><li>pytest</li></ul>
             <p class="status"><strong data-i18n="label.status">Status</strong>: <span data-i18n="p3.status">Results section pending.</span></p>
             <p class="project-links">
-              <a href="https://github.com/lMerchands/portfolio-labkit" rel="noopener" data-i18n="link.repo">Repository</a>
+              <a href="https://github.com/lMerchands/portfolio-labkit" target="_blank" rel="noopener noreferrer"><span data-i18n="link.repo">Repository</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
             </p>
           </div>
         </li>
-        <li class="project reveal">
+        <li class="project reveal" id="proj-rl" data-domains="ml">
           <div>
-            <h3><a href="https://github.com/lMerchands/RL-Pendulum-SAC" rel="noopener">RL-Pendulum-SAC</a></h3>
+            <h3><a href="https://github.com/lMerchands/RL-Pendulum-SAC" target="_blank" rel="noopener noreferrer">RL-Pendulum-SAC<span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></h3>
             <p class="project-desc" data-i18n="p4.desc">Compares a random policy with a Soft Actor-Critic agent on Pendulum-v1. The README states that SAC reached much higher and more stable rewards than the random policy.</p>
           </div>
           <div class="project-side">
-            <ul class="chips" aria-label="Stack"><li>Python</li><li>Gymnasium/Gym</li><li>Stable-Baselines3</li><li>Matplotlib/Seaborn</li><li>Jupyter</li></ul>
+            <ul class="chips" data-i18n-attr="aria-label:label.stack" aria-label="Stack"><li>Python</li><li>Gymnasium/Gym</li><li>Stable-Baselines3</li><li>Matplotlib/Seaborn</li><li>Jupyter</li></ul>
             <p class="status"><strong data-i18n="label.status">Status</strong>: <span data-i18n="p4.status">Qualitative result only; numbers pending.</span></p>
             <p class="project-links">
-              <a href="https://github.com/lMerchands/RL-Pendulum-SAC" rel="noopener" data-i18n="link.repo">Repository</a>
+              <a href="https://github.com/lMerchands/RL-Pendulum-SAC" target="_blank" rel="noopener noreferrer"><span data-i18n="link.repo">Repository</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
             </p>
           </div>
         </li>
-        <li class="project reveal">
+        <li class="project reveal" id="proj-secop" data-domains="data">
           <div>
-            <h3><a href="https://github.com/lMerchands/SECOPII-Data-Analysis-PySpark" rel="noopener">SECOPII-Data-Analysis-PySpark</a></h3>
+            <h3><a href="https://github.com/lMerchands/SECOPII-Data-Analysis-PySpark" target="_blank" rel="noopener noreferrer">SECOPII-Data-Analysis-PySpark<span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></h3>
             <p class="project-desc" data-i18n="p5.desc">A PySpark notebook that analyses SECOP II public-procurement projects: territorial projects and the SGR and PGN funding sources.</p>
           </div>
           <div class="project-side">
-            <ul class="chips" aria-label="Stack"><li>PySpark</li><li>Jupyter</li></ul>
+            <ul class="chips" data-i18n-attr="aria-label:label.stack" aria-label="Stack"><li>PySpark</li><li>Jupyter</li></ul>
             <p class="status"><strong data-i18n="label.status">Status</strong>: <span data-i18n="p5.status">Write-up pending.</span></p>
             <p class="project-links">
-              <a href="https://github.com/lMerchands/SECOPII-Data-Analysis-PySpark" rel="noopener" data-i18n="link.repo">Repository</a>
+              <a href="https://github.com/lMerchands/SECOPII-Data-Analysis-PySpark" target="_blank" rel="noopener noreferrer"><span data-i18n="link.repo">Repository</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
             </p>
           </div>
         </li>
-        <li class="project reveal">
+        <li class="project reveal" id="proj-guardrail" data-domains="data">
           <div>
-            <h3><a href="https://github.com/lMerchands/ab-aws-guardrail-engine" rel="noopener">ab-aws-guardrail-engine</a></h3>
+            <h3><a href="https://github.com/lMerchands/ab-aws-guardrail-engine" target="_blank" rel="noopener noreferrer">ab-aws-guardrail-engine<span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></h3>
             <p class="project-desc" data-i18n="p6.desc">An AWS guardrail engine built with dbt and Docker.</p>
           </div>
           <div class="project-side">
-            <ul class="chips" aria-label="Stack"><li>AWS</li><li>dbt</li><li>Docker</li><li>Make</li></ul>
+            <ul class="chips" data-i18n-attr="aria-label:label.stack" aria-label="Stack"><li>AWS</li><li>dbt</li><li>Docker</li><li>Make</li></ul>
             <p class="status"><strong data-i18n="label.status">Status</strong>: <span data-i18n="p6.status">Documentation in progress.</span></p>
             <p class="project-links">
-              <a href="https://github.com/lMerchands/ab-aws-guardrail-engine" rel="noopener" data-i18n="link.repo">Repository</a>
+              <a href="https://github.com/lMerchands/ab-aws-guardrail-engine" target="_blank" rel="noopener noreferrer"><span data-i18n="link.repo">Repository</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
             </p>
           </div>
         </li>
@@ -181,13 +201,17 @@
         <div class="section-head reveal">
           <h2 class="h2" id="demo-h" data-i18n="demo.h">Live demo</h2>
           <p class="section-intro" data-i18n="demo.intro">AnalisisSeguros, running on GitHub Pages.</p>
+          <p class="demo-guide" data-i18n="demo.guide">Interactive dashboard covering 38 supervised entities (25 general insurers, 22 life insurers) built from datos.gov.co complaints and policy data.</p>
         </div>
-        <div class="frame reveal">
+        <div class="frame reveal" data-demo-frame>
           <div class="frame-bar">
             <span class="frame-url">lmerchands.github.io/AnalisisSeguros/</span>
-            <a class="btn btn-secondary btn-small" href="https://lmerchands.github.io/AnalisisSeguros/" target="_blank" rel="noopener" data-i18n="demo.open">Open in a new tab</a>
+            <a class="btn btn-secondary btn-small" href="https://lmerchands.github.io/AnalisisSeguros/" target="_blank" rel="noopener noreferrer"><span data-i18n="demo.open">Open in a new tab</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>
           </div>
-          <iframe src="https://lmerchands.github.io/AnalisisSeguros/" title="AnalisisSeguros live demo" data-i18n-attr="title:demo.title" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <div class="frame-stage">
+            <div class="frame-loading" data-demo-loading role="status" aria-live="polite" data-i18n="demo.loading">Loading interactive demo…</div>
+            <iframe src="https://lmerchands.github.io/AnalisisSeguros/" title="AnalisisSeguros live demo" data-i18n-attr="title:demo.title" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          </div>
           <p class="frame-note" data-i18n="demo.fallback">If the demo does not load here, open it in a new tab.</p>
         </div>
       </div>
@@ -199,22 +223,61 @@
           <h2 class="h2" id="skills-h" data-i18n="skills.h">Skills</h2>
         </div>
         <dl class="skills">
-        <div class="skill-row reveal"><dt data-i18n="skills.g1">Modelling</dt><dd data-i18n="skills.g1.v">Machine learning · Deep learning (PyTorch, TensorFlow/Keras, computer vision, NLP, LLMs, fine-tuning, Hugging Face) · Reinforcement learning</dd></div>
-        <div class="skill-row reveal"><dt data-i18n="skills.g2">Deployment and MLOps</dt><dd data-i18n="skills.g2.v">Dash · Streamlit · AWS</dd></div>
-        <div class="skill-row reveal"><dt data-i18n="skills.g3">Data engineering</dt><dd data-i18n="skills.g3.v">SQL · PySpark · Hadoop · Hive · dbt · Docker</dd></div>
-        <div class="skill-row reveal"><dt data-i18n="skills.g4">Analysis and visualisation</dt><dd data-i18n="skills.g4.v">Python · R · Excel · Power BI</dd></div>
-        <div class="skill-row reveal"><dt data-i18n="skills.g5">Time series, risk and space</dt><dd data-i18n="skills.g5.v">Time series · Risk modelling and DeFi volatility · Spatial statistics (QGIS, ArcGIS)</dd></div>
+        <div class="skill-row reveal">
+          <dt data-i18n="skills.g1">Modelling</dt>
+          <dd>
+            <span data-i18n="skills.g1.v">Machine learning · Deep learning (PyTorch, TensorFlow/Keras, computer vision, NLP, LLMs, fine-tuning, Hugging Face) · Reinforcement learning</span>
+            <span class="skill-evidence"><span data-i18n="skills.proven">Applied in:</span> <a href="#proj-rl">RL-Pendulum-SAC</a> <a href="#proj-labkit">portfolio-labkit</a></span>
+          </dd>
+        </div>
+        <div class="skill-row reveal">
+          <dt data-i18n="skills.g2">Deployment and MLOps</dt>
+          <dd>
+            <span data-i18n="skills.g2.v">Dash · Streamlit · AWS</span>
+            <span class="skill-evidence"><span data-i18n="skills.proven">Applied in:</span> <a href="#proj-guardrail">ab-aws-guardrail-engine</a> <a href="#proj-seguros">AnalisisSeguros</a></span>
+          </dd>
+        </div>
+        <div class="skill-row reveal">
+          <dt data-i18n="skills.g3">Data engineering</dt>
+          <dd>
+            <span data-i18n="skills.g3.v">SQL · PySpark · Hadoop · Hive · dbt · Docker</span>
+            <span class="skill-evidence"><span data-i18n="skills.proven">Applied in:</span> <a href="#proj-medallion">Medallion-Pipeline-PySpark</a> <a href="#proj-secop">SECOPII-Data-Analysis-PySpark</a> <a href="#proj-guardrail">ab-aws-guardrail-engine</a></span>
+          </dd>
+        </div>
+        <div class="skill-row reveal">
+          <dt data-i18n="skills.g4">Analysis and visualisation</dt>
+          <dd>
+            <span data-i18n="skills.g4.v">Python · R · Excel · Power BI</span>
+            <span class="skill-evidence"><span data-i18n="skills.proven">Applied in:</span> <a href="#proj-seguros">AnalisisSeguros</a> <a href="#proj-medallion">Medallion-Pipeline-PySpark</a></span>
+          </dd>
+        </div>
+        <div class="skill-row reveal">
+          <dt data-i18n="skills.g5">Time series, risk and space</dt>
+          <dd>
+            <span data-i18n="skills.g5.v">Time series · Risk modelling and DeFi volatility · Spatial statistics (QGIS, ArcGIS)</span>
+            <span class="skill-evidence"><span data-i18n="skills.proven">Applied in:</span> <a href="#proj-labkit">portfolio-labkit</a></span>
+          </dd>
+        </div>
         </dl>
       </div>
     </section>
 
     <section class="section" id="contact" aria-labelledby="contact-h">
       <div class="container reveal">
-        <div class="c-grid">
-          <div class="c-left">
-            <h2 class="h2" id="contact-h" data-i18n="contact.h">Contact</h2>
-            <p class="section-intro" data-i18n="contact.line">ML Engineer roles, remote or Bogotá-based. Happy to talk about models, pipelines and deployment.</p>
-            <div class="c-actions">
+        <div class="c-single">
+          <div class="c-head">
+            <div>
+              <h2 class="h2" id="contact-h" data-i18n="contact.h">Contact</h2>
+              <p class="section-intro" data-i18n="contact.line">ML Engineer roles, remote or Bogotá-based. Happy to talk about models, pipelines and deployment.</p>
+            </div>
+            <div class="seg c-tabs" data-ct-tabs hidden role="group" data-i18n-attr="aria-label:ct.tabs" aria-label="Contact method">
+              <button type="button" data-ct-tab="direct" aria-pressed="true" data-i18n="ct.tab.direct">Direct contact</button>
+              <button type="button" data-ct-tab="call" aria-pressed="false" data-i18n="ct.tab.call">Schedule 20-min call</button>
+            </div>
+          </div>
+
+          <div class="c-panel-wrap">
+            <div class="c-actions" data-ct-panel="direct">
               <noscript><p class="c-noscript"><a href="mailto:jmerchan.ds@gmail.com">jmerchan.ds@gmail.com</a></p></noscript>
               <div class="c-row">
               <div class="c-copy-wrap" data-copy-wrap hidden>
@@ -227,72 +290,81 @@
                 <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
               </div>
               <ul class="c-social">
-                <li><a class="btn btn-secondary c-pill" href="https://www.linkedin.com/in/juan-merchan-ds" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><svg class="c-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span class="sr-only" data-i18n="ct.newtab">(opens in a new tab)</span></a></li>
-                <li><a class="btn btn-secondary c-pill" href="https://github.com/lMerchands" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="c-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span class="sr-only" data-i18n="ct.newtab">(opens in a new tab)</span></a></li>
+                <li><a class="btn btn-secondary c-pill" href="https://www.linkedin.com/in/juan-merchan-ds" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><svg class="c-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></li>
+                <li><a class="btn btn-secondary c-pill" href="https://github.com/lMerchands" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="c-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></li>
               </ul>
               </div>
               <p class="c-mail"><a href="mailto:jmerchan.ds@gmail.com" data-i18n="ct.mail">or open in your mail app</a></p>
             </div>
-          </div>
 
-          <div class="c-card" data-schedule hidden>
-            <div class="c-done" data-done tabindex="-1" role="status" hidden>
-              <p class="c-done-text" data-i18n="ct.ok">Request sent. I'll reply by email to confirm the time.</p>
-              <button type="button" class="c-linkbtn" data-again data-i18n="ct.again">Send another</button>
-            </div>
-            <form class="c-form" data-form novalidate aria-labelledby="sched-h">
-              <h3 class="c-card-h" id="sched-h" data-i18n="ct.s.h">Schedule a 20-minute call</h3>
-              <p class="c-card-intro" data-i18n="ct.s.intro">Pick a day and a time. I will reply by email to confirm.</p>
-
-              <div class="c-field">
-                <label for="c-name" data-i18n="ct.f.name">Name</label>
-                <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" maxlength="120">
-                <p class="c-err" id="e-name" data-err="name" hidden></p>
-              </div>
-              <div class="c-field">
-                <label for="c-email" data-i18n="ct.f.email">Email</label>
-                <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" maxlength="160">
-                <p class="c-err" id="e-email" data-err="email" hidden></p>
-              </div>
-              <div class="c-field">
-                <label for="c-company" data-i18n="ct.f.company">Company or role (optional)</label>
-                <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="120">
-              </div>
-
-              <fieldset class="c-field c-chipset">
-                <legend data-i18n="ct.f.topic">What would you like to talk about?</legend>
-                <div class="c-chips">
-                  <label class="c-chip"><input type="radio" name="topic" value="Hiring for a role"><span data-i18n="ct.t1">Hiring for a role</span></label>
-                  <label class="c-chip"><input type="radio" name="topic" value="A project"><span data-i18n="ct.t2">A project</span></label>
-                  <label class="c-chip"><input type="radio" name="topic" value="Just saying hi"><span data-i18n="ct.t3">Just saying hi</span></label>
+            <div class="c-card" data-schedule data-ct-panel="call" hidden>
+              <div class="c-done" data-done tabindex="-1" role="status" hidden>
+                <p class="c-done-text" data-i18n="ct.ok">Request sent. I'll reply by email to confirm the time.</p>
+                <p class="c-done-detail" data-done-detail hidden></p>
+                <div class="c-done-actions">
+                  <button type="button" class="c-linkbtn" data-again data-i18n="ct.again">Send another</button>
                 </div>
-              </fieldset>
-
-              <div class="c-field">
-                <label for="c-day" data-i18n="ct.f.day">Preferred day</label>
-                <input id="c-day" name="day" type="date" required aria-describedby="e-day">
-                <p class="c-err" id="e-day" data-err="day" hidden></p>
               </div>
+              <form class="c-form" data-form novalidate aria-labelledby="sched-h">
+                <h3 class="c-card-h" id="sched-h" data-i18n="ct.s.h">Schedule a 20-minute call</h3>
+                <p class="c-card-intro" data-i18n="ct.s.intro">Pick a day and a time. I will reply by email to confirm.</p>
 
-              <fieldset class="c-field c-chipset" aria-describedby="e-time c-tz">
-                <legend data-i18n="ct.f.time">Preferred time</legend>
-                <div class="c-chips" data-slots></div>
-                <p class="c-hint" id="c-tz"><span data-i18n="ct.tz">Times are Bogotá time (UTC−5)</span><span class="c-yours" data-yours aria-live="polite"></span></p>
-                <p class="c-err" id="e-time" data-err="time" hidden></p>
-              </fieldset>
+                <div class="c-fields-2">
+                  <div class="c-field">
+                    <label for="c-name" data-i18n="ct.f.name">Name</label>
+                    <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" maxlength="120">
+                    <p class="c-err" id="e-name" data-err="name" hidden></p>
+                  </div>
+                  <div class="c-field">
+                    <label for="c-email" data-i18n="ct.f.email">Email</label>
+                    <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" maxlength="160">
+                    <p class="c-err" id="e-email" data-err="email" hidden></p>
+                  </div>
+                </div>
 
-              <div class="c-field">
-                <label for="c-msg" data-i18n="ct.f.msg">Short message (optional)</label>
-                <textarea id="c-msg" name="message" rows="3" maxlength="400" aria-describedby="c-count"></textarea>
-                <p class="c-hint c-count" id="c-count" data-count>0/400</p>
-              </div>
+                <div class="c-fields-2">
+                  <div class="c-field">
+                    <label for="c-company" data-i18n="ct.f.company">Company or role (optional)</label>
+                    <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="120">
+                  </div>
+                  <fieldset class="c-field c-chipset">
+                    <legend data-i18n="ct.f.topic">What would you like to talk about? (optional)</legend>
+                    <div class="c-chips">
+                      <label class="c-chip"><input type="radio" name="topic" value="Hiring for a role"><span data-i18n="ct.t1">Hiring for a role</span></label>
+                      <label class="c-chip"><input type="radio" name="topic" value="A project"><span data-i18n="ct.t2">A project</span></label>
+                      <label class="c-chip"><input type="radio" name="topic" value="Just saying hi"><span data-i18n="ct.t3">Just saying hi</span></label>
+                    </div>
+                  </fieldset>
+                </div>
 
-              <div class="c-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <div class="c-fields-2">
+                  <div class="c-field">
+                    <label for="c-day" data-i18n="ct.f.day">Preferred day</label>
+                    <input id="c-day" name="day" type="date" required aria-describedby="c-day-hint e-day">
+                    <p class="c-hint" id="c-day-hint" data-i18n="ct.f.dayHint">Weekdays from the next business day (Bogotá time)</p>
+                    <p class="c-err" id="e-day" data-err="day" hidden></p>
+                  </div>
+                  <fieldset class="c-field c-chipset" aria-describedby="e-time c-tz">
+                    <legend data-i18n="ct.f.time">Preferred time</legend>
+                    <div class="c-chips" data-slots></div>
+                    <p class="c-hint" id="c-tz"><span data-i18n="ct.tz">Times are Bogotá time (UTC−5)</span><span class="c-yours" data-yours aria-live="polite"></span></p>
+                    <p class="c-err" id="e-time" data-err="time" hidden></p>
+                  </fieldset>
+                </div>
 
-              <button type="submit" class="btn btn-primary c-submit" data-submit data-i18n="ct.submit">Request call</button>
-              <p class="c-note" data-note>Opens your email app with the details filled in.</p>
-              <p class="c-status" data-status role="status" hidden></p>
-            </form>
+                <div class="c-field">
+                  <label for="c-msg" data-i18n="ct.f.msg">Short message (optional)</label>
+                  <textarea id="c-msg" name="message" rows="2" maxlength="400" aria-describedby="c-count"></textarea>
+                  <p class="c-hint c-count" id="c-count" data-count>0/400</p>
+                </div>
+
+                <div class="c-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+                <button type="submit" class="btn btn-primary c-submit" data-submit data-i18n="ct.submit">Request call</button>
+                <p class="c-note" data-note>Opens your email app with the details filled in.</p>
+                <p class="c-status" data-status role="status" hidden></p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -303,17 +375,17 @@
     <div class="container footer-row">
       <p><span class="footer-name">Juan Merchán</span><br><span data-i18n="footer.rights">© 2026 Juan Merchán</span></p>
       <ul class="footer-links">
-        <li><a href="https://github.com/lMerchands" rel="noopener" data-i18n="footer.github">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/juan-merchan-ds" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a></li>
+        <li><a href="https://github.com/lMerchands" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.github">GitHub</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/juan-merchan-ds" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.linkedin">LinkedIn</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></li>
         <li><a href="mailto:jmerchan.ds@gmail.com">jmerchan.ds@gmail.com</a></li>
       </ul>
       <p class="footer-quiet"><a href="services/" data-i18n="footer.services">Web pages for businesses in Bogotá</a></p>
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261216"></script>
-  <script src="js/i18n.js?v=20261216"></script>
-  <script src="js/main.js?v=20261216"></script>
-  <script src="js/contact.js?v=20261216"></script>
+  <script src="js/config.js?v=20261217c"></script>
+  <script src="js/i18n.js?v=20261217c"></script>
+  <script src="js/main.js?v=20261217c"></script>
+  <script src="js/contact.js?v=20261217c"></script>
 </body>
 </html>

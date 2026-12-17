@@ -78,6 +78,7 @@ body.route-services {
   --band-fg: #e8eee9;
   --band-muted: #a9b8ab;
   --band-hairline: #2f3b31;
+  --danger: #b3261e;
 }
 html[data-theme="dark"] body.route-services {
   --canvas: #0f1511;
@@ -93,6 +94,7 @@ html[data-theme="dark"] body.route-services {
   --band-fg: #e8eee9;
   --band-muted: #9cae9f;
   --band-hairline: #2f3d33;
+  --danger: #ff9a92;
 }
 
 /* Paint the root before <body> exists so there is no flash. */
