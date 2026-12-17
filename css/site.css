@@ -740,6 +740,28 @@ html[data-theme="dark"] .c-field input[type="date"] { color-scheme: dark; }
 .c-submit { width: 100%; margin-top: var(--space-6); }
 .c-submit:disabled { opacity: 0.6; cursor: progress; }
 .c-note { margin-top: var(--space-3); font-size: 0.8125rem; color: var(--ink-muted); }
+/* Consent checkbox above the submit button */
+.c-consent { margin-top: var(--space-5); }
+.c-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.c-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.c-check input[aria-invalid="true"]:not(:focus-visible) { outline: 2px solid var(--danger); outline-offset: 2px; }
+.c-check a { font-weight: 500; }
+.c-consent .c-err { margin-top: var(--space-1); }
 .c-status { margin-top: var(--space-3); font-size: 0.9375rem; color: var(--ink); }
 .c-status.is-error { color: var(--danger); font-weight: 500; }
 .c-status a { color: var(--accent-2); }
@@ -861,6 +883,22 @@ html[data-theme="dark"] .c-field input[type="date"] { color-scheme: dark; }
 
 .trust-text { margin-top: var(--space-4); max-width: 58ch; font-family: var(--font-serif); }
 .trust-link { display: inline-block; margin-top: var(--space-4); font-weight: 500; }
+
+/* ---------- Privacy notice ---------- */
+.legal { padding-block: clamp(32px, 6vw, 64px) var(--section); }
+.legal-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.legal h1 { margin-top: var(--space-4); }
+.legal-meta { margin-top: var(--space-3); font-size: 0.875rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.legal-body { max-width: 68ch; }
+.legal-body .lede { margin-top: var(--space-5); }
+.legal-sec { margin-top: var(--space-7); }
+.legal-sec h2 { font-weight: 700; font-size: 1.3125rem; line-height: 1.25; margin-bottom: var(--space-3); text-wrap: balance; }
+.legal-sec p + p, .legal-sec p + ul, .legal-sec ul + p { margin-top: var(--space-3); }
+.legal-sec ul { list-style: disc; padding-left: 1.25rem; }
+.legal-sec li { padding-left: var(--space-1); }
+.legal-sec li + li { margin-top: var(--space-2); }
+.legal-sec li::marker { color: var(--ink-muted); }
+.legal-mail { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; overflow-wrap: anywhere; }
 
 /* ---------- Footer band ---------- */
 .site-footer {

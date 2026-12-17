@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Source+Serif+4:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=20261217c">
-<link rel="stylesheet" href="css/site.css?v=20261217c">
-<script src="js/theme.js?v=20261217c"></script>
+<link rel="stylesheet" href="css/tokens.css?v=202612170734">
+<link rel="stylesheet" href="css/site.css?v=202612170734">
+<script src="js/theme.js?v=202612170734"></script>
 </head>
 <body class="route-home" data-page="home" id="top">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -299,9 +299,10 @@
 
             <div class="c-card" data-schedule data-ct-panel="call" hidden>
               <div class="c-done" data-done tabindex="-1" role="status" hidden>
-                <p class="c-done-text" data-i18n="ct.ok">Request sent. I'll reply by email to confirm the time.</p>
+                <p class="c-done-text" data-i18n="ct.ok">Your request was sent. I will reply by email to confirm the time.</p>
                 <p class="c-done-detail" data-done-detail hidden></p>
                 <div class="c-done-actions">
+                  <a class="c-linkbtn" data-done-mail href="mailto:jmerchan.ds@gmail.com" hidden data-i18n="ct.mailfallback">Send it by email instead</a>
                   <button type="button" class="c-linkbtn" data-again data-i18n="ct.again">Send another</button>
                 </div>
               </div>
@@ -360,6 +361,14 @@
 
                 <div class="c-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
+                <div class="c-consent">
+                  <label class="c-check" for="c-consent">
+                    <input id="c-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
+                    <span><span data-i18n="ct.consent.pre">I authorize Juan Merchán to process the details I submit here to reply to this request, as described in the </span><a href="privacy/" target="_blank" rel="noopener noreferrer"><span data-i18n="ct.consent.link">privacy notice</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a>.</span>
+                  </label>
+                  <p class="c-err" id="e-consent" data-err="consent" hidden></p>
+                </div>
+
                 <button type="submit" class="btn btn-primary c-submit" data-submit data-i18n="ct.submit">Request call</button>
                 <p class="c-note" data-note>Opens your email app with the details filled in.</p>
                 <p class="c-status" data-status role="status" hidden></p>
@@ -378,14 +387,15 @@
         <li><a href="https://github.com/lMerchands" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.github">GitHub</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.linkedin.com/in/juan-merchan-ds" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.linkedin">LinkedIn</span><span class="sr-only" data-i18n="ct.newtab"> (opens in a new tab)</span></a></li>
         <li><a href="mailto:jmerchan.ds@gmail.com">jmerchan.ds@gmail.com</a></li>
+        <li><a href="privacy/" data-i18n="footer.privacy">Privacy notice</a></li>
       </ul>
       <p class="footer-quiet"><a href="services/" data-i18n="footer.services">Web pages for businesses in Bogotá</a></p>
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261217c"></script>
-  <script src="js/i18n.js?v=20261217c"></script>
-  <script src="js/main.js?v=20261217c"></script>
-  <script src="js/contact.js?v=20261217c"></script>
+  <script src="js/config.js?v=202612170734"></script>
+  <script src="js/i18n.js?v=202612170734"></script>
+  <script src="js/main.js?v=202612170734"></script>
+  <script src="js/contact.js?v=202612170734"></script>
 </body>
 </html>

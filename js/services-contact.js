@@ -18,7 +18,16 @@
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
 
+  // Consent is enforced by the form itself; its Google field is optional and not part of this check.
   var configured = !!(gf.action && gfFields.service && gfFields.details && gfFields.name && gfFields.contact);
+  var priv = cfg.privacy || {};
+  /* Evidence of the authorization: which notice version and date the visitor accepted. */
+  function consentEvidence() {
+    return 'yes | notice v' + (priv.version || '1') + ' | ' + (priv.date || '');
+  }
+  function consentLine() {
+    return 'Consent: yes (notice v' + (priv.version || '1') + ', ' + (priv.date || '') + ')';
+  }
 
   function applyLinks() {
     var mail = document.querySelectorAll('#contact a[href^="mailto:"]');
@@ -112,6 +121,7 @@
   var detailsEl = form.elements.details;
   var nameEl = form.elements.name;
   var contactEl = form.elements.contact;
+  var consentEl = form.elements.consent;
   var trapEl = form.elements.website;
   var contactLabelEl = $('[data-svc-contact-label]', form);
   var countEl = $('[data-svc-count]', form);
@@ -204,13 +214,15 @@
         var digits = v.replace(/\D/g, '');
         if (digits.length < 7) return 'svc.err.phone';
       }
+    } else if (field === 'consent') {
+      if (!consentEl.checked) return 'ct.err.consent';
     }
     return null;
   }
 
   function validate() {
     var first = null;
-    ['service', 'details', 'name', 'contact'].forEach(function (field) {
+    ['service', 'details', 'name', 'contact', 'consent'].forEach(function (field) {
       var key = checkField(field);
       if (key) {
         setError(field, key);
@@ -230,7 +242,8 @@
       name: nameEl.value.trim(),
       channel: checkedValue('channel') || 'whatsapp',
       contact: contactEl.value.trim(),
-      timeWindow: checkedValue('timeWindow')
+      timeWindow: checkedValue('timeWindow'),
+      consent: consentEvidence()
     };
   }
 
@@ -244,6 +257,7 @@
     if (d.timeWindow && TIME_KEYS[d.timeWindow]) {
       lines.push(t('svc.f.timeWin') + ': ' + t(TIME_KEYS[d.timeWindow]));
     }
+    lines.push(consentLine());
     return lines.join('\n');
   }
 
@@ -264,6 +278,7 @@
     lastPayload = d;
     if (!d) return;
 
+    // 'sent' means the request left the browser: Google's answer is opaque, so the email route stays available.
     var showFallback = mode !== 'sent';
     if (mode === 'sent') {
       doneTextEl.textContent = t('svc.ok.sent');
@@ -282,7 +297,9 @@
       copySummaryBtn.textContent = t('svc.summary.copy');
     }
     if (mailtoBtn) {
-      mailtoBtn.hidden = !showFallback;
+      mailtoBtn.hidden = false;
+      mailtoBtn.className = showFallback ? 'btn btn-primary btn-small' : 'c-linkbtn';
+      mailtoBtn.textContent = t(showFallback ? 'svc.summary.openMail' : 'ct.mailfallback');
       mailtoBtn.href = mailtoUrl(d);
     }
 
@@ -372,6 +389,7 @@
     nameEl.addEventListener('input', function () {
       if (errKeys.name && checkField('name') === null) clearError('name');
     });
+    consentEl.addEventListener('change', function () { if (errKeys.consent && checkField('consent') === null) clearError('consent'); });
     contactEl.addEventListener('input', function () {
       if (errKeys.contact && checkField('contact') === null) clearError('contact');
     });

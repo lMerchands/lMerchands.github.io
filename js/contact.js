@@ -24,6 +24,14 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   var configured = !!(gf.action && gfFields.name && gfFields.email && gfFields.day && gfFields.time);
+  var priv = cfg.privacy || {};
+  /* Evidence of the authorization: which notice version and date the visitor accepted. */
+  function consentEvidence() {
+    return 'yes | notice v' + (priv.version || '1') + ' | ' + (priv.date || '');
+  }
+  function consentLine() {
+    return 'Consent: yes (notice v' + (priv.version || '1') + ', ' + (priv.date || '') + ')';
+  }
 
   /* ------------------------------------------------------------------
    * Links from config (the HTML already carries the same values for no-JS).
@@ -132,6 +140,8 @@
   var submitBtn = $('[data-submit]', form);
   var doneEl = $('[data-done]', card);
   var doneDetailEl = $('[data-done-detail]', card);
+  var doneMailEl = $('[data-done-mail]', card);
+  var consentEl = form.elements.consent;
   var errKeys = {}; // field -> i18n key currently shown
   var lastSubmitted = null;
 
@@ -243,13 +253,15 @@
       if (isWeekend(v)) return 'ct.err.weekend';
     } else if (field === 'time') {
       if (!checkedValue('time')) return 'ct.err.time';
+    } else if (field === 'consent') {
+      if (!consentEl.checked) return 'ct.err.consent';
     }
     return null;
   }
 
   function validate() {
     var first = null;
-    ['name', 'email', 'day', 'time'].forEach(function (field) {
+    ['name', 'email', 'day', 'time', 'consent'].forEach(function (field) {
       var key = checkField(field);
       if (key) {
         setError(field, key);
@@ -270,7 +282,8 @@
       topic: checkedValue('topic'),
       day: dayEl.value,
       time: checkedValue('time'),
-      message: msgEl.value.trim()
+      message: msgEl.value.trim(),
+      consent: consentEvidence()
     };
   }
 
@@ -284,6 +297,7 @@
       'Preferred day: ' + d.day,
       'Preferred time: ' + d.time + ' ' + TZ_LABEL + ' (' + (sch.durationMin || 20) + ' min)',
       'Visitor time zone: ' + visitorZone(),
+      consentLine(),
       '',
       (d.message || '').replace(/\r?\n/g, '\r\n')
     ];
@@ -326,6 +340,7 @@
     if (!lastSubmitted) {
       doneDetailEl.hidden = true;
       doneDetailEl.textContent = '';
+      if (doneMailEl) doneMailEl.hidden = true;
       return;
     }
     var local = localTimeFor(lastSubmitted.day, lastSubmitted.time);
@@ -336,6 +351,11 @@
       email: lastSubmitted.email
     });
     doneDetailEl.hidden = false;
+    // Google's answer is opaque (no-cors), so delivery is not confirmed: keep the email route in reach.
+    if (doneMailEl) {
+      doneMailEl.href = mailtoUrl(lastSubmitted);
+      doneMailEl.hidden = false;
+    }
   }
 
   function showDone(d) {
@@ -390,7 +410,7 @@
   function reset() {
     form.reset();
     lastSubmitted = null;
-    ['name', 'email', 'day', 'time'].forEach(clearError);
+    ['name', 'email', 'day', 'time', 'consent'].forEach(clearError);
     clearStatus();
     renderDoneDetail();
     renderYours();
@@ -490,6 +510,7 @@
     msgEl.addEventListener('input', updateCount);
     nameEl.addEventListener('input', function () { if (errKeys.name && checkField('name') === null) clearError('name'); });
     emailEl.addEventListener('input', function () { if (errKeys.email && checkField('email') === null) clearError('email'); });
+    consentEl.addEventListener('change', function () { if (errKeys.consent && checkField('consent') === null) clearError('consent'); });
     dayEl.addEventListener('input', function () { if (errKeys.day && checkField('day') === null) clearError('day'); });
     dayEl.addEventListener('change', function () {
       var key = dayEl.value ? checkField('day') : null;

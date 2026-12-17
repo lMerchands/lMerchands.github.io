@@ -341,6 +341,16 @@
     });
   }
 
+  /* Privacy notice: the contact address comes from SITE_CONFIG.privacy.email. */
+  function renderPrivacyEmail() {
+    var addr = (cfg.privacy && cfg.privacy.email) || cfg.email;
+    if (!addr) return;
+    document.querySelectorAll('[data-priv-email]').forEach(function (a) {
+      a.href = 'mailto:' + addr;
+      a.textContent = addr;
+    });
+  }
+
   function onLang() {
     renderCv();
     renderCta();
@@ -348,6 +358,7 @@
 
   document.addEventListener('langchange', onLang);
   onLang();
+  renderPrivacyEmail();
   initReveal();
   initScrollSpy();
   initHeroMotion();
